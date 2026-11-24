@@ -1,5 +1,4 @@
 (() => {
-    const years = [2026, 2025, 2024, 2023, 2022, 2021];
     const projects = [
         { year: 2022, key: "a", title: "鴻廷青逸", caption: "桃園觀音\n鴻廷青逸", layout: "box-1-4", extraImages: 23 },
         { year: 2022, key: "b", title: "君邑威諾那", caption: "桃園平鎮\n君邑威諾那", layout: "box-1-1", extraImages: 16 },
@@ -16,6 +15,7 @@
         { year: 2021, key: "d", title: "美都薪豐", caption: "新竹新豐\n美都薪豐", layout: "box-1-2", extraImages: 16 },
         { year: 2021, key: "e", title: "日間青II", caption: "桃園龍潭\n日間青II", layout: "box-1-2", extraImages: 2 }
     ];
+    const years = [...new Set(projects.map((project) => project.year))].sort((a, b) => b - a);
 
     const projectList = document.getElementById("project-list");
     if (!projectList) return;
