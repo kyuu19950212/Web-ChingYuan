@@ -1,0 +1,27 @@
+# 編譯輸出
+target/
+build/
+out/
+bin/
+
+# Java 暫存檔
+*.class
+*.log
+hs_err_pid*
+
+# Eclipse
+.metadata/
+.settings/
+.project
+.classpath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# 作業系統檔案
+.DS_Store
+Thumbs.db
