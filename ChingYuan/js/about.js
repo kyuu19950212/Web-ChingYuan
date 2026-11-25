@@ -1,5 +1,6 @@
 (() => {
     const history = [
+        { year: "2025", organization: "自由接案", role: "學習刺青" },
         { year: "2022", organization: "鑫邑誠地產行銷", role: "企劃設計" },
         { year: "2021", organization: "發現公關整合行銷", role: "企劃設計" },
         { year: "2020", organization: "卜上實業", role: "美編" },
@@ -10,6 +11,9 @@
     const historyList = document.getElementById("career-history");
     if (historyList) {
         history.forEach((item, index) => {
+            const entry = document.createElement("div");
+            entry.className = "timeline-entry";
+
             const year = document.createElement("div");
             year.className = "number-2-0";
             year.textContent = item.year;
@@ -22,7 +26,8 @@
             role.className = "word-2-2";
             role.textContent = item.role;
 
-            historyList.append(year, organization, role);
+            entry.append(year, organization, role);
+            historyList.append(entry);
 
             if (index < history.length - 1) {
                 const line = document.createElement("div");
@@ -30,16 +35,5 @@
                 historyList.append(line);
             }
         });
-    }
-
-    const photo = document.querySelector(".box-2-0");
-    const cover = photo && photo.querySelector("a[data-lightbox]");
-    if (cover) {
-        const extraImage = document.createElement("a");
-        extraImage.href = cover.getAttribute("href").replace(/0\.webp$/, "1.webp");
-        extraImage.dataset.lightbox = cover.dataset.lightbox;
-        extraImage.dataset.title = cover.dataset.title || "";
-        extraImage.hidden = true;
-        photo.append(extraImage);
     }
 })();

@@ -11,7 +11,8 @@
         menuItems.forEach((item, index) => {
             if (index > 0) menu.append(document.createTextNode(" "));
             const box = document.createElement("div");
-            box.className = "box-0-1";
+            box.className = "box-0-1 home-nav-item";
+            box.style.setProperty("--portrait-nav-delay", `${4 + index * 0.15}s`);
 
             const link = document.createElement("a");
             link.href = "./" + item.file;
@@ -51,25 +52,19 @@
 
     const home = document.querySelector(".home");
     if (home) {
-        const boxCenter = {
-            x: home.offsetWidth / 2,
-            y: home.offsetHeight / 2
-        };
+        const clampPosition = (value) => Math.min(100, Math.max(0, value));
 
         home.addEventListener("mousemove", (event) => {
-            let x = event.screenX === undefined ? event.layerX : event.screenX;
-            let y = event.screenY === undefined ? event.layerY : event.screenY;
-            x -= boxCenter.x;
-            y -= boxCenter.y;
+            const bounds = home.getBoundingClientRect();
+            const x = event.clientX - bounds.left - bounds.width / 2;
+            const y = event.clientY - bounds.top - bounds.height / 2;
 
-            const moveX = 50 + (x / 32);
-            const moveY = 50 + (y / 32);
-            home.style.backgroundSize = "cover";
-            home.style.backgroundPosition = moveX + "% " + moveY + "%";
+            const moveX = clampPosition(50 + x / 32);
+            const moveY = clampPosition(50 + y / 32);
+            home.style.backgroundPosition = `${moveX}% ${moveY}%`;
         });
 
         home.addEventListener("mouseleave", () => {
-            home.style.backgroundSize = "cover";
             home.style.backgroundPosition = "50% 50%";
         });
     }

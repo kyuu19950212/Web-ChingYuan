@@ -13,7 +13,12 @@
         { year: 2021, key: "b", title: "德友公園one", caption: "桃園\n德友公園one", layout: "box-1-4", extraImages: 20 },
         { year: 2021, key: "c", title: "君邑慕朶微風", caption: "桃園\n君邑慕朶微風", layout: "box-1-4", extraImages: 9 },
         { year: 2021, key: "d", title: "美都薪豐", caption: "新竹新豐\n美都薪豐", layout: "box-1-2", extraImages: 16 },
-        { year: 2021, key: "e", title: "日間青II", caption: "桃園龍潭\n日間青II", layout: "box-1-2", extraImages: 2 }
+        { year: 2021, key: "e", title: "日間青II", caption: "桃園龍潭\n日間青II", layout: "box-1-2", extraImages: 2 },
+        { year: 2020, key: "a", title: "小牛仔休閒園區", caption: "小牛仔\n休閒園區", layout: "box-1-1", extraImages: 3 },
+        { year: 2020, key: "b", title: "多聯科技聖誕晚會", caption: "多聯科技\n聖誕晚會", layout: "box-1-1", extraImages: 8 },
+        { year: 2020, key: "c", title: "新屋瓜果節", caption: "新屋\n瓜果節", layout: "box-1-4", extraImages: 5 },
+        { year: 2020, key: "d", title: "米家庒", caption: "大溪\n米家庒", layout: "box-1-2", extraImages: 22 },
+        { year: 2020, key: "e", title: "節慶賀圖", caption: "節慶賀圖", layout: "box-1-3", extraImages: 8 }
     ];
     const years = [...new Set(projects.map((project) => project.year))].sort((a, b) => b - a);
 
@@ -86,6 +91,12 @@
 
     const photo = document.getElementById("photo");
     if (photo) {
+        if (window.matchMedia("(orientation: portrait)").matches) {
+            window.requestAnimationFrame(() => {
+                photo.scrollLeft = 0;
+            });
+        }
+
         photo.addEventListener("wheel", (event) => {
             event.preventDefault();
             photo.scrollLeft += event.deltaY;
