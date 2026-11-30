@@ -1192,20 +1192,21 @@ img {
     }
 
     .item-0-2 {
-        top: auto;
-        bottom: 13vh;
+        top: 69%;
+        bottom: auto;
         left: 50%;
-        width: min(90vw, 25rem);
+        width: min(78vw, 22rem);
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem 1rem;
-        transform: translateX(-50%);
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: clamp(.75rem, 2.5vh, 1.25rem);
+        transform: translate(-50%, -50%);
     }
 
     .box-0-1 {
         width: auto;
         margin: 0;
-        text-align: left;
+        text-align: center;
     }
 
     .number-0-0 {
@@ -1516,12 +1517,6 @@ img {
 }
 
 @media (orientation: portrait) and (max-width: 600px) {
-    .item-0-2 {
-        bottom: 15vh;
-        width: min(88vw, 23rem);
-        gap: 1rem .75rem;
-    }
-
     .footer-0-0 {
         font-size: .55rem;
     }
@@ -1584,16 +1579,6 @@ img {
 @media (orientation: portrait) and (min-height: 720px) {
     .item-0-1 {
         top: 26vh;
-    }
-
-    .item-0-2 {
-        top: 52vh;
-        bottom: auto;
-        left: 50%;
-        width: min(72vw, 18rem);
-        grid-template-columns: minmax(0, 1fr);
-        gap: clamp(1rem, 3vh, 1.75rem);
-        transform: translate(-50%, -50%);
     }
 
     .box-0-1 {
@@ -1861,10 +1846,6 @@ img {
 }
 
 @media (orientation: portrait) {
-    .item-0-2 {
-        row-gap: clamp(1.25rem, 2.8vh, 1.75rem);
-    }
-
     .home-nav-item {
         animation: portraitNavReveal .8s cubic-bezier(.2, .7, .25, 1) both;
         animation-delay: var(--portrait-nav-delay, 4s);
