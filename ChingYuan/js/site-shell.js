@@ -61,6 +61,9 @@
 
     const root = document.querySelector(page.root);
 
+    const pageHeader = document.createElement("div");
+    pageHeader.className = "page-header";
+
     const heading = document.createElement("div");
     heading.className = "item-0-4";
 
@@ -113,6 +116,7 @@
 
     goldAnimation.append(goldImage);
     gold.append(goldAnimation);
-    root.prepend(heading);
-    root.append(navigation, gold);
+    pageHeader.append(heading, gold);
+    document.body.prepend(pageHeader);
+    root.append(navigation);
 })();

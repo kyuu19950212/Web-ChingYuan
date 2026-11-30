@@ -242,6 +242,10 @@ img {
 }
 
 /* ---- Work & About & Illustration & Connection ---- */
+.page-header {
+    display: contents;
+}
+
 .item-0-4 {
     display: block;
     position: absolute;
@@ -1113,6 +1117,17 @@ img {
         overflow: hidden;
     }
 
+    .page-header {
+        position: fixed;
+        z-index: 110;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: var(--portrait-header-height);
+        background-color: #ffffff;
+        pointer-events: none;
+    }
+
     .item-0-4 {
         z-index: 5;
     }
@@ -1148,7 +1163,7 @@ img {
     .item-gold-2,
     .item-gold-3,
     .item-gold-4 {
-        position: fixed;
+        position: absolute;
         z-index: 0;
         top: max(var(--portrait-edge-space), env(safe-area-inset-top));
         right: max(var(--portrait-edge-space), env(safe-area-inset-right));
@@ -1606,7 +1621,8 @@ img {
 @media (orientation: portrait) {
     :root {
         --portrait-edge-space: clamp(1rem, 4vw, 1.5rem);
-        --portrait-content-top: clamp(7rem, 12vh, 8.5rem);
+        --portrait-header-height: clamp(9rem, 28vw, 14rem);
+        --portrait-content-top: var(--portrait-header-height);
     }
 
     html,
@@ -1660,8 +1676,13 @@ img {
     }
 
     .item-0-4 {
+        position: absolute;
         top: max(var(--portrait-edge-space), env(safe-area-inset-top));
         left: max(var(--portrait-edge-space), env(safe-area-inset-left));
+    }
+
+    .item-0-4 a {
+        pointer-events: auto;
     }
 
     .number-0-1,
