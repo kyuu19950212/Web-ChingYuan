@@ -1304,7 +1304,7 @@ img {
         height: auto;
         overflow-x: hidden;
         overflow-y: auto;
-        padding-bottom: 5rem;
+        padding-bottom: max(var(--portrait-edge-space), env(safe-area-inset-bottom));
         box-sizing: border-box;
     }
 
@@ -1362,7 +1362,7 @@ img {
         left: auto;
         width: min(88vw, 36rem);
         height: auto;
-        margin: 2.5rem auto 6rem;
+        margin: 2.5rem auto 0;
         transform: none;
     }
 
@@ -1390,35 +1390,49 @@ img {
         width: 1px;
     }
 
-    /* Illustration keeps all three category columns on screen. */
+    /* Each illustration category scrolls independently under the fixed header. */
     .illustration {
         min-height: 100dvh;
         max-height: 100dvh;
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
+        height: 100dvh;
+        overflow: hidden;
     }
 
     .item-3-0 {
-        position: relative;
+        position: absolute;
         z-index: 1;
-        top: auto;
-        left: auto;
+        top: var(--portrait-content-top);
+        right: var(--portrait-edge-space);
+        bottom: var(--portrait-edge-space);
+        left: var(--portrait-edge-space);
         width: auto;
         height: auto;
-        margin: var(--portrait-content-top) 2vw 5rem;
+        margin: 0;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: minmax(0, 1fr);
         gap: clamp(.35rem, 1vw, .8rem);
-        align-items: start;
+        align-items: stretch;
+        overflow: hidden;
     }
 
     .item-3-1 {
         display: block;
         min-width: 0;
-        height: auto;
-        padding: 0;
-        overflow: visible;
+        min-height: 0;
+        height: 100%;
+        padding: 0 0 var(--portrait-edge-space);
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        touch-action: pan-y;
+    }
+
+    .item-3-1::-webkit-scrollbar {
+        display: none;
     }
 
     .illustration .item-3-1 {
@@ -1574,7 +1588,7 @@ img {
     }
 
     .item-3-0 {
-        margin: var(--portrait-content-top) 2vw 5rem;
+        margin: 0;
     }
 
     .connection-qr-group {
@@ -1714,9 +1728,13 @@ img {
     }
 
     .illustration .item-3-0 {
-        width: calc(100% - var(--portrait-edge-space) - var(--portrait-edge-space));
-        margin-right: auto;
-        margin-left: auto;
+        top: var(--portrait-content-top);
+        right: var(--portrait-edge-space);
+        bottom: var(--portrait-edge-space);
+        left: var(--portrait-edge-space);
+        width: auto;
+        height: auto;
+        margin: 0;
     }
 
     .about .item-2-1 {
