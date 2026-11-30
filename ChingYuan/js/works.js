@@ -32,11 +32,12 @@
         hasInlineItem = true;
     };
 
-    years.forEach((year) => {
+    years.forEach((year, yearIndex) => {
         const sectionContent = document.createDocumentFragment();
 
         const yearHeading = document.createElement("div");
-        yearHeading.className = "number-1-0";
+        yearHeading.className = "number-1-0 year-heading";
+        if (yearIndex > 0) yearHeading.classList.add("year-heading-next");
         yearHeading.textContent = year;
         appendInlineItem(sectionContent, yearHeading);
 
@@ -91,13 +92,8 @@
 
     const photo = document.getElementById("photo");
     if (photo) {
-        if (window.matchMedia("(orientation: portrait)").matches) {
-            window.requestAnimationFrame(() => {
-                photo.scrollLeft = 0;
-            });
-        }
-
         photo.addEventListener("wheel", (event) => {
+            if (window.matchMedia("(orientation: portrait)").matches) return;
             event.preventDefault();
             photo.scrollLeft += event.deltaY;
         }, { passive: false });
