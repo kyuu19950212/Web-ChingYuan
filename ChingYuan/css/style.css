@@ -1302,6 +1302,8 @@ img {
         min-height: 100dvh;
         max-height: 100dvh;
         height: auto;
+        display: flex;
+        flex-direction: column;
         overflow-x: hidden;
         overflow-y: auto;
         padding-bottom: max(var(--portrait-edge-space), env(safe-area-inset-bottom));
@@ -1315,6 +1317,7 @@ img {
         left: auto;
         width: min(92vw, 64rem);
         min-height: 0;
+        flex: 0 0 auto;
         margin: var(--portrait-content-top) auto 0;
         padding: clamp(1rem, 3vw, 2rem);
         gap: clamp(1rem, 3vw, 2rem);
@@ -1360,6 +1363,9 @@ img {
         top: auto;
         right: auto;
         left: auto;
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
         width: min(88vw, 36rem);
         height: auto;
         margin: 2.5rem auto 0;
@@ -1368,6 +1374,7 @@ img {
 
     .box-2-2 {
         height: auto;
+        flex: 1 0 auto;
         align-items: center;
         gap: .25rem;
     }
