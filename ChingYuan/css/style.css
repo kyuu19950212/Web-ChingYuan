@@ -1490,6 +1490,11 @@ img {
     }
 
     /* Contact content stacks below the heading on portrait screens. */
+    .connection .connection-qr-group > .animate__animated,
+    .connection > .item-4-2.animate__animated {
+        animation-name: fadeIn !important;
+    }
+
     .connection {
         min-height: 100dvh;
         max-height: 100dvh;
