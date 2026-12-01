@@ -46,6 +46,7 @@
     columns.forEach((column, columnIndex) => {
         if (columnIndex > 0) gallery.append(document.createTextNode(" "));
 
+        const lightboxGroup = "illustration-" + columnIndex;
         const columnElement = document.createElement("div");
         columnElement.className = "animate__animated " + column.animation + " item-3-1";
 
@@ -58,7 +59,7 @@
 
             const link = document.createElement("a");
             link.href = "./images/03_illustration/" + image.file;
-            link.dataset.lightbox = "photo-" + image.file;
+            link.dataset.lightbox = lightboxGroup;
             link.dataset.title = image.title;
 
             const artworkImage = document.createElement("img");
