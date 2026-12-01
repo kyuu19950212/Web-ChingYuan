@@ -140,7 +140,7 @@
         mobileLightbox.option({
             fadeDuration: 240,
             imageFadeDuration: 240,
-            resizeDuration: 260
+            resizeDuration: 200
         });
 
         const showLightboxImage = mobileLightbox.showImage;
