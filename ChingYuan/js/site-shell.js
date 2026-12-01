@@ -119,4 +119,44 @@
     pageHeader.append(heading, gold);
     document.body.prepend(pageHeader);
     root.append(navigation);
+
+    let lightboxTouchStart = null;
+
+    document.addEventListener("touchstart", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target?.closest("#lightbox .lb-outerContainer") || event.touches.length !== 1) {
+            lightboxTouchStart = null;
+            return;
+        }
+
+        const touch = event.touches[0];
+        lightboxTouchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+
+    document.addEventListener("touchend", (event) => {
+        const start = lightboxTouchStart;
+        lightboxTouchStart = null;
+        if (!start || event.changedTouches.length !== 1) return;
+
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - start.x;
+        const deltaY = touch.clientY - start.y;
+
+        if (Math.abs(deltaX) < Math.max(42, window.innerWidth * 0.12)
+            || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+
+        const lightboxLayer = document.querySelector("#lightbox");
+        if (!lightboxLayer || getComputedStyle(lightboxLayer).display === "none") return;
+
+        event.preventDefault();
+        const direction = deltaX < 0 ? "next" : "prev";
+        const control = lightboxLayer.querySelector(".lb-nav .lb-" + direction);
+        if (!control || getComputedStyle(control).display === "none") return;
+
+        control.click();
+    }, { passive: false });
+
+    document.addEventListener("touchcancel", () => {
+        lightboxTouchStart = null;
+    }, { passive: true });
 })();

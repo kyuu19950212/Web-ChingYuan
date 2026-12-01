@@ -241,6 +241,12 @@ img {
     transform: translateY(-50%);
 }
 
+@media (hover: none) and (pointer: coarse) {
+    #lightbox .lb-outerContainer {
+        touch-action: pan-y;
+    }
+}
+
 /* ---- Work & About & Illustration & Connection ---- */
 .page-header {
     display: contents;
