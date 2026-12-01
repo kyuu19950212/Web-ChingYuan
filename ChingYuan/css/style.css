@@ -242,6 +242,13 @@ img {
 }
 
 @media (hover: none) and (pointer: coarse) {
+    body[data-page-name="illustration"] #lightbox {
+        position: fixed !important;
+        top: 50% !important;
+        left: 0 !important;
+        transform: translateY(-50%) !important;
+    }
+
     #lightbox .lb-outerContainer {
         touch-action: pan-x;
     }
