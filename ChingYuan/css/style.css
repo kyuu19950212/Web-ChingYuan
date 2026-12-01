@@ -1314,6 +1314,10 @@ img {
     }
 
     /* About content flows vertically and remains scrollable. */
+    .about .item-2-0.animate__animated {
+        animation-name: fadeIn !important;
+    }
+
     .about {
         min-height: 100dvh;
         max-height: 100dvh;
