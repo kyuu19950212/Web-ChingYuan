@@ -120,11 +120,98 @@
     document.body.prepend(pageHeader);
     root.append(navigation);
 
+    const supportsTouchLightbox = window.matchMedia
+        && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const mobileLightbox = supportsTouchLightbox ? window.lightbox : null;
+    const reduceLightboxMotion = supportsTouchLightbox
+        && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lightboxTouchStart = null;
+    let lightboxSwipeDirection = null;
+    let lightboxSwipeAnimating = false;
+    let lightboxSwipeUnlockTimer;
+
+    const unlockLightboxSwipe = () => {
+        lightboxSwipeAnimating = false;
+        lightboxSwipeDirection = null;
+        window.clearTimeout(lightboxSwipeUnlockTimer);
+    };
+
+    if (mobileLightbox && !reduceLightboxMotion && typeof mobileLightbox.showImage === "function") {
+        mobileLightbox.option({
+            fadeDuration: 240,
+            imageFadeDuration: 240,
+            resizeDuration: 260
+        });
+
+        const showLightboxImage = mobileLightbox.showImage;
+        mobileLightbox.showImage = function () {
+            const direction = lightboxSwipeDirection;
+            lightboxSwipeDirection = null;
+            const result = showLightboxImage.call(this);
+
+            if (!direction) return result;
+
+            const image = this.$image?.[0] || this.$lightbox?.find(".lb-image")[0];
+            if (image && typeof image.animate === "function") {
+                const offset = Math.max(20, Math.min(48, image.getBoundingClientRect().width * 0.08));
+                const startX = direction === "next" ? offset : -offset;
+                const animation = image.animate([
+                    { transform: `translate3d(${startX}px, 0, 0)` },
+                    { transform: "translate3d(0, 0, 0)" }
+                ], {
+                    duration: 340,
+                    easing: "cubic-bezier(.22, .68, .18, 1)"
+                });
+                animation.onfinish = unlockLightboxSwipe;
+                animation.oncancel = unlockLightboxSwipe;
+            } else {
+                lightboxSwipeUnlockTimer = window.setTimeout(unlockLightboxSwipe, 360);
+            }
+
+            return result;
+        };
+    }
+
+    const animateLightboxSwipeOut = (lightboxLayer, direction) => {
+        const image = lightboxLayer.querySelector(".lb-image");
+        const outerContainer = lightboxLayer.querySelector(".lb-outerContainer");
+        if (!image || !outerContainer || typeof image.animate !== "function") return;
+
+        const imageBounds = image.getBoundingClientRect();
+        const outerBounds = outerContainer.getBoundingClientRect();
+        const preview = image.cloneNode(false);
+        preview.className = "lb-swipe-preview";
+        preview.alt = "";
+        Object.assign(preview.style, {
+            left: `${imageBounds.left - outerBounds.left}px`,
+            top: `${imageBounds.top - outerBounds.top}px`,
+            width: `${imageBounds.width}px`,
+            height: `${imageBounds.height}px`,
+            border: getComputedStyle(image).border,
+            borderRadius: getComputedStyle(image).borderRadius
+        });
+        outerContainer.append(preview);
+
+        const distance = Math.max(imageBounds.width, window.innerWidth * 0.65);
+        const endX = direction === "next" ? -distance : distance;
+        const animation = preview.animate([
+            { transform: "translate3d(0, 0, 0)", opacity: 1 },
+            { transform: `translate3d(${endX}px, 0, 0)`, opacity: 0 }
+        ], {
+            duration: 500,
+            easing: "cubic-bezier(.3, 0, .7, 1)",
+            fill: "forwards"
+        });
+        animation.onfinish = () => preview.remove();
+        animation.oncancel = () => preview.remove();
+    };
 
     document.addEventListener("touchstart", (event) => {
         const target = event.target instanceof Element ? event.target : null;
-        if (!target?.closest("#lightbox .lb-outerContainer") || event.touches.length !== 1) {
+        const lightboxLayer = target?.closest("#lightbox");
+        const outerContainer = lightboxLayer?.querySelector(".lb-outerContainer");
+        if (lightboxSwipeAnimating || !target?.closest("#lightbox .lb-outerContainer")
+            || event.touches.length !== 1 || outerContainer?.classList.contains("animating")) {
             lightboxTouchStart = null;
             return;
         }
@@ -153,6 +240,10 @@
         const control = lightboxLayer.querySelector(".lb-nav .lb-" + direction);
         if (!control || getComputedStyle(control).display === "none") return;
 
+        if (!reduceLightboxMotion) animateLightboxSwipeOut(lightboxLayer, direction);
+        lightboxSwipeAnimating = true;
+        lightboxSwipeDirection = direction;
+        lightboxSwipeUnlockTimer = window.setTimeout(unlockLightboxSwipe, 1800);
         control.click();
     }, { passive: false });
 

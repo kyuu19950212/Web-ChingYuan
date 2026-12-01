@@ -245,6 +245,16 @@ img {
     #lightbox .lb-outerContainer {
         touch-action: pan-y;
     }
+
+    #lightbox .lb-swipe-preview {
+        position: absolute;
+        z-index: 11;
+        box-sizing: border-box;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        pointer-events: none;
+    }
 }
 
 /* ---- Work & About & Illustration & Connection ---- */
