@@ -243,7 +243,7 @@ img {
 
 @media (hover: none) and (pointer: coarse) {
     #lightbox .lb-outerContainer {
-        touch-action: pan-y;
+        touch-action: pan-x;
     }
 
     #lightbox .lb-swipe-preview {

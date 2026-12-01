@@ -153,10 +153,10 @@
 
             const image = this.$image?.[0] || this.$lightbox?.find(".lb-image")[0];
             if (image && typeof image.animate === "function") {
-                const offset = Math.max(20, Math.min(48, image.getBoundingClientRect().width * 0.08));
-                const startX = direction === "next" ? offset : -offset;
+                const offset = Math.max(20, Math.min(48, image.getBoundingClientRect().height * 0.08));
+                const startY = direction === "next" ? offset : -offset;
                 const animation = image.animate([
-                    { transform: `translate3d(${startX}px, 0, 0)` },
+                    { transform: `translate3d(0, ${startY}px, 0)` },
                     { transform: "translate3d(0, 0, 0)" }
                 ], {
                     duration: 340,
@@ -192,11 +192,11 @@
         });
         outerContainer.append(preview);
 
-        const distance = Math.max(imageBounds.width, window.innerWidth * 0.65);
-        const endX = direction === "next" ? -distance : distance;
+        const distance = Math.max(imageBounds.height, window.innerHeight * 0.65);
+        const endY = direction === "next" ? -distance : distance;
         const animation = preview.animate([
             { transform: "translate3d(0, 0, 0)", opacity: 1 },
-            { transform: `translate3d(${endX}px, 0, 0)`, opacity: 0 }
+            { transform: `translate3d(0, ${endY}px, 0)`, opacity: 0 }
         ], {
             duration: 500,
             easing: "cubic-bezier(.3, 0, .7, 1)",
@@ -229,14 +229,14 @@
         const deltaX = touch.clientX - start.x;
         const deltaY = touch.clientY - start.y;
 
-        if (Math.abs(deltaX) < Math.max(42, window.innerWidth * 0.12)
-            || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+        if (Math.abs(deltaY) < Math.max(48, window.innerHeight * 0.08)
+            || Math.abs(deltaY) < Math.abs(deltaX) * 1.2) return;
 
         const lightboxLayer = document.querySelector("#lightbox");
         if (!lightboxLayer || getComputedStyle(lightboxLayer).display === "none") return;
 
         event.preventDefault();
-        const direction = deltaX < 0 ? "next" : "prev";
+        const direction = deltaY < 0 ? "next" : "prev";
         const control = lightboxLayer.querySelector(".lb-nav .lb-" + direction);
         if (!control || getComputedStyle(control).display === "none") return;
 
