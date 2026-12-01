@@ -246,6 +246,52 @@ img {
         touch-action: pan-x;
     }
 
+    body[data-page-name="works"] #lightbox .lb-nav .lb-prev,
+    body[data-page-name="works"] #lightbox .lb-nav .lb-next,
+    body[data-page-name="illustration"] #lightbox .lb-nav .lb-prev,
+    body[data-page-name="illustration"] #lightbox .lb-nav .lb-next {
+        position: absolute;
+        left: 50%;
+        right: auto;
+        width: 3rem;
+        height: 3rem;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(65, 57, 51, .72) !important;
+        background-image: none !important;
+        opacity: 1 !important;
+        transform: translateX(-50%);
+        z-index: 12;
+    }
+
+    body[data-page-name="works"] #lightbox .lb-nav .lb-prev,
+    body[data-page-name="illustration"] #lightbox .lb-nav .lb-prev {
+        top: .5rem;
+        bottom: auto;
+    }
+
+    body[data-page-name="works"] #lightbox .lb-nav .lb-next,
+    body[data-page-name="illustration"] #lightbox .lb-nav .lb-next {
+        top: auto;
+        bottom: .5rem;
+    }
+
+    body[data-page-name="works"] #lightbox .lb-nav .lb-prev::before,
+    body[data-page-name="illustration"] #lightbox .lb-nav .lb-prev::before {
+        content: "↑";
+        color: #fff;
+        font: 600 1.6rem/1 Arial, sans-serif;
+    }
+
+    body[data-page-name="works"] #lightbox .lb-nav .lb-next::before,
+    body[data-page-name="illustration"] #lightbox .lb-nav .lb-next::before {
+        content: "↓";
+        color: #fff;
+        font: 600 1.6rem/1 Arial, sans-serif;
+    }
+
     #lightbox .lb-swipe-preview {
         position: absolute;
         z-index: 11;

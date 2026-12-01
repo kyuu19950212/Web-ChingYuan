@@ -59,6 +59,7 @@
     const page = Object.values(pages).find((item) => document.querySelector(item.root));
     if (!page) return;
 
+    document.body.dataset.pageName = page.name;
     const root = document.querySelector(page.root);
 
     const pageHeader = document.createElement("div");
