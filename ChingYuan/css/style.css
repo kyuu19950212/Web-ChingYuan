@@ -706,8 +706,14 @@ img {
 .line-2-0 {
     flex: 0 0 4vh;
     width: .05rem;
-    margin: 0 auto;
+    margin: 0;
     background-color: #7e6b5a
+}
+
+@media (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+    .line-2-0 {
+        margin: 0 auto;
+    }
 }
 
 .item-2-2 {
@@ -1488,6 +1494,7 @@ img {
     .line-2-0 {
         flex-basis: clamp(1.25rem, 3vh, 2rem);
         width: 1px;
+        margin: 0 auto;
     }
 
     /* Each illustration category scrolls independently under the fixed header. */
