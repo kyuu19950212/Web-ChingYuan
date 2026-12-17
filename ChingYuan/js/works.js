@@ -32,14 +32,8 @@
         hasInlineItem = true;
     };
 
-    years.forEach((year, yearIndex) => {
+    years.forEach((year) => {
         const sectionContent = document.createDocumentFragment();
-
-        const yearHeading = document.createElement("div");
-        yearHeading.className = "number-1-0 year-heading";
-        if (yearIndex > 0) yearHeading.classList.add("year-heading-next");
-        yearHeading.textContent = year;
-        appendInlineItem(sectionContent, yearHeading);
 
         projects
             .filter((project) => project.year === year)
