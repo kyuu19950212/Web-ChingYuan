@@ -672,13 +672,20 @@ img {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: clamp(1rem, 4vh, 2.5rem);
-    text-align: center;
+    gap: clamp(.5rem, 2vh, 1.25rem);
+    text-align: left;
     color: #7e6b5a;
 }
 
 .timeline-entry {
     flex: 0 0 auto;
+    line-height: 1.5rem;
+}
+
+@media (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+    .timeline-entry {
+        text-align: center;
+    }
 }
 
 .career-heading {
@@ -686,15 +693,14 @@ img {
 }
 
 .career-details {
-    margin-top: .35rem;
+    margin-top: .75rem;
     font-size: clamp(.75rem, .8vw, .95rem);
-    line-height: 1.45;
 }
 
 .word-2-2 {
     font-size: clamp(.9rem, 1.05vw, 1.1rem);
     font-family: 'Noto Serif TC', serif;
-    line-height: 1.15;
+    line-height: inherit;
 }
 
 .line-2-0 {
@@ -1464,7 +1470,7 @@ img {
         min-height: 0;
         flex: 1 0 auto;
         align-items: center;
-        gap: .25rem;
+        gap: .125rem;
     }
 
     .timeline-entry {
@@ -1473,12 +1479,10 @@ img {
 
     .career-details {
         font-size: clamp(.85rem, 1.8vw, 1rem);
-        line-height: 1.5;
     }
 
     .word-2-2 {
         font-size: clamp(.85rem, 1.8vw, 1rem);
-        line-height: 1.35;
     }
 
     .line-2-0 {
