@@ -1,11 +1,16 @@
 (() => {
     const history = [
-        { year: "2025", organization: "自由接案", role: "學習刺青" },
-        { year: "2022", organization: "鑫邑誠地產行銷", role: "企劃設計" },
-        { year: "2021", organization: "發現公關整合行銷", role: "企劃設計" },
-        { year: "2020", organization: "卜上實業", role: "美編" },
-        { year: "2019", organization: "大葉大學", role: "視覺傳達設計系" },
-        { year: "2015", organization: "桃園育達高中", role: "廣告技術科" }
+        {
+            heading: "刺青師｜約三年",
+            organizations: ["自由接案", "學習刺青"],
+            details: ["客戶接洽、需求確認及溝通協調。", "客製化圖像設計與創作。", "獨立安排工作流程及預約時程。", "執行專業服務並維護客戶關係。", "管理個人作品及相關社群內容。"]
+        },
+        {
+            heading: "企劃設計｜約五年（兩間公司）",
+            organizations: ["鑫邑誠地產行銷", "發現公關整合行銷"],
+            details: ["房地產相關平面廣告與視覺設計。", "建案宣傳素材、文宣及行銷圖像製作。", "使用 Photoshop、Illustrator 執行設計工作。", "配合企劃需求及專案時程完成設計任務。", "與團隊溝通設計內容並進行修改與調整。"]
+        },
+        { heading: "大葉大學", organizations: ["視覺傳達設計系"] }
     ];
 
     const historyList = document.getElementById("career-history");
@@ -14,19 +19,28 @@
             const entry = document.createElement("div");
             entry.className = "timeline-entry";
 
-            const year = document.createElement("div");
-            year.className = "number-2-0";
-            year.textContent = item.year;
+            const heading = document.createElement("div");
+            heading.className = "word-2-2 career-heading";
+            heading.textContent = item.heading;
+            entry.append(heading);
 
-            const organization = document.createElement("div");
-            organization.className = "word-2-2";
-            organization.textContent = item.organization;
+            (item.organizations || []).forEach((name) => {
+                const organization = document.createElement("div");
+                organization.className = "word-2-2";
+                organization.textContent = name;
+                entry.append(organization);
+            });
 
-            const role = document.createElement("div");
-            role.className = "word-2-2";
-            role.textContent = item.role;
-
-            entry.append(year, organization, role);
+            if (item.details) {
+                const details = document.createElement("div");
+                details.className = "career-details";
+                item.details.forEach((text) => {
+                    const line = document.createElement("div");
+                    line.textContent = text;
+                    details.append(line);
+                });
+                entry.append(details);
+            }
             historyList.append(entry);
 
             if (index < history.length - 1) {

@@ -659,6 +659,7 @@ img {
 .item-2-1 {
     width: 20%;
     height: 88vh;
+    overflow-y: auto;
     display: block;
     position: absolute;
     top: 50vh;
@@ -679,10 +680,14 @@ img {
     flex: 0 0 auto;
 }
 
-.number-2-0 {
-    font-size: clamp(1rem, 1.2vw, 1.25rem);
-    font-family: 'Cinzel', serif;
-    line-height: 1;
+.career-heading {
+    font-weight: 600;
+}
+
+.career-details {
+    margin-top: .35rem;
+    font-size: clamp(.75rem, .8vw, .95rem);
+    line-height: 1.45;
 }
 
 .word-2-2 {
@@ -1448,6 +1453,7 @@ img {
         flex-direction: column;
         width: min(88vw, 36rem);
         height: auto;
+        overflow: visible;
         margin: 2.5rem auto 0;
         transform: none;
     }
@@ -1463,8 +1469,9 @@ img {
         text-align: center;
     }
 
-    .number-2-0 {
-        font-size: clamp(1rem, 2.2vw, 1.3rem);
+    .career-details {
+        font-size: clamp(.85rem, 1.8vw, 1rem);
+        line-height: 1.5;
     }
 
     .word-2-2 {
