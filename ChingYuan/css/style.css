@@ -667,6 +667,12 @@ img {
     transform: translate(0, -50%);
 }
 
+@media (orientation: landscape) and (min-width: 768px) {
+    .about .item-2-1 {
+        translate: -10px 0;
+    }
+}
+
 .box-2-2 {
     min-height: 100%;
     display: flex;
@@ -1476,7 +1482,7 @@ img {
         min-height: 0;
         flex: 1 0 auto;
         align-items: center;
-        gap: .125rem;
+        gap: .75rem;
     }
 
     .timeline-entry {
